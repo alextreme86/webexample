@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzeria La Fiorita – Copenhagen</title>
+  <meta name="description" content="Authentic Italian pizza, pasta and salumeria in the heart of Copenhagen since 1991. Pizzeria La Fiorita – Charlotte Ammundsens Plads 2." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-main">La Fiorita</span>
+        <span class="logo-sub">Pizzeria &amp; Salumeria</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#contact">Find Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Established 1991 &bull; Copenhagen</p>
+      <h1>Pizzeria<br /><em>La Fiorita</em></h1>
+      <p class="hero-tagline">Authentic Italian pizza &amp; salumeria in the heart of the city</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">See Our Menu</a>
+        <a href="#contact" class="btn btn-outline">Find Us</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge">
+          <span class="badge-score">4.6<small>/5</small></span>
+          <span class="badge-label">Restaurant Guru<br /><small>2,671 reviews</small></span>
+        </div>
+        <div class="badge">
+          <span class="badge-score">9.1<small>/10</small></span>
+          <span class="badge-label">Foursquare<br /><small>#4 Pizza in CPH</small></span>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-down" aria-label="Scroll down">
+      <span class="scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-eyebrow">Our Story</p>
+          <h2>A little Italy<br />in Copenhagen</h2>
+          <p>
+            Pizzeria La Fiorita opened its doors in <strong>May 1991</strong> on Nansensgade 62 and has been
+            a beloved institution in the Danish capital ever since. Over the years we expanded to
+            include a <em>salumeria</em> — a deli stocked with Italian cheeses, cured meats, olives and
+            delicacies — all under one welcoming roof.
+          </p>
+          <p>
+            We are a small, no-frills place with a big heart. Real Italian atmosphere, a TV running
+            Italian programs, a buzzer for your order, and pizzas that rivals anything you'd find in
+            Napoli. Many of our guests grab their pizza to go and enjoy it by the Copenhagen lakes or
+            in nearby Ørstedsparken.
+          </p>
+          <p>
+            No reservations. No pretension. Just outstanding food at prices Copenhagen rarely offers.
+          </p>
+          <div class="about-features">
+            <div class="feature">
+              <span class="feature-icon">🍕</span>
+              <span>Thin-crust wood-fired pizza</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🥩</span>
+              <span>Artisan salumeria &amp; deli</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🌿</span>
+              <span>Vegetarian &amp; gluten-free options</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🍷</span>
+              <span>Curated Italian wines</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image-block">
+          <div class="about-image about-image--main">
+            <div class="image-placeholder ip-warm">
+              <span>🍕</span>
+            </div>
+          </div>
+          <div class="about-image about-image--accent">
+            <div class="image-placeholder ip-dark">
+              <span>🇮🇹</span>
+            </div>
+          </div>
+          <div class="since-badge">Since<br /><strong>1991</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <p class="section-eyebrow center">What We Serve</p>
+      <h2 class="center">Our Menu</h2>
+      <p class="section-intro center">
+        Classic Italian recipes made with the finest imported ingredients. Everything is prepared fresh,
+        every day. Prices start from just 50 kr — exceptional value in Copenhagen.
+      </p>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="pizza" role="tab">Pizza</button>
+        <button class="tab-btn" data-tab="pasta" role="tab">Pasta</button>
+        <button class="tab-btn" data-tab="antipasti" role="tab">Antipasti</button>
+        <button class="tab-btn" data-tab="salumeria" role="tab">Salumeria</button>
+        <button class="tab-btn" data-tab="desserts" role="tab">Dolci</button>
+        <button class="tab-btn" data-tab="drinks" role="tab">Drinks</button>
+      </div>
+
+      <!-- PIZZA -->
+      <div class="menu-panel active" id="tab-pizza">
+        <div class="menu-note">
+          Thin-crust pizzas baked in a high-heat oven. Gluten-free dough available on request.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Margherita</h3>
+              <span class="price">from 50 kr</span>
+            </div>
+            <p>Tomato sauce, fior di latte mozzarella, fresh basil. The purist's choice — and proof that simplicity wins.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Bresaola</h3>
+            </div>
+            <p>Thinly sliced air-dried cured beef, fresh rocket, shaved Parmigiano Reggiano, drizzle of extra-virgin olive oil.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Quattro Stagioni</h3>
+            </div>
+            <p>Four quadrants of artichoke hearts, black olives, ham, and mushrooms on a rich tomato base.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Quattro Formaggi</h3>
+            </div>
+            <p>A heavenly blend of four Italian cheeses melted to golden perfection. Rich, creamy, irresistible.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Vegetale</h3>
+            </div>
+            <p>Seasonal grilled vegetables, tomato sauce, mozzarella. Fresh, colourful, satisfying.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Campagnola</h3>
+            </div>
+            <p>Rustic country-style pizza with Italian sausage, peppers, onions and tomato.</p>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Calzone</h3>
+            </div>
+            <p>Folded pizza dough stuffed with ricotta, mozzarella, ham and tomato. Guests call it "to die for" — and we tend to agree.</p>
+            <span class="tag">Fan Favourite</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Panzerotto Fritto</h3>
+            </div>
+            <p>Golden fried pizza dough pocket filled with tomato and mozzarella. A Puglia classic.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASTA -->
+      <div class="menu-panel" id="tab-pasta">
+        <div class="menu-note">
+          Pasta cooked al dente — perfectly soft with a gentle bite in the middle.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Spaghetti Carbonara</h3>
+            </div>
+            <p>The Roman classic: spaghetti with egg yolk, Pecorino Romano, guanciale and black pepper. No cream. Ever.</p>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Lasagna</h3>
+            </div>
+            <p>Layers of fresh pasta, slow-cooked Bolognese ragù, creamy béchamel and Parmigiano, baked until golden.</p>
+            <span class="tag">House Speciality</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pasta al Pomodoro</h3>
+            </div>
+            <p>Fresh tomato sauce, garlic, basil and a generous pour of extra-virgin olive oil. Simple perfection.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pasta of the Day</h3>
+            </div>
+            <p>Ask at the counter for today's chef's pasta — always seasonal, always excellent.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANTIPASTI -->
+      <div class="menu-panel" id="tab-antipasti">
+        <div class="menu-note">
+          Perfect starters or light bites to enjoy while your pizza bakes.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Bruschettone</h3>
+            </div>
+            <p>Generous thick slices of grilled sourdough bread, rubbed with garlic, drizzled with olive oil, topped with fresh tomatoes.</p>
+            <span class="tag">Fan Favourite</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Bruschetta Classica</h3>
+            </div>
+            <p>Toasted bread with ripe tomatoes, fresh basil and Sicilian extra-virgin olive oil.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Mixed Olives</h3>
+            </div>
+            <p>A selection of marinated Italian olives — Taggiasca, Gaeta and Cerignola varieties.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Mixed Antipasto Board</h3>
+            </div>
+            <p>A curated selection of Italian cured meats, cheeses, olives and grilled vegetables to share.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALUMERIA -->
+      <div class="menu-panel" id="tab-salumeria">
+        <div class="menu-note">
+          Imported Italian deli items — available to eat in or take home.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Artisan Cheeses</h3>
+            </div>
+            <p>Selection changes with the season: Parmigiano Reggiano, Pecorino Sardo, Taleggio, Gorgonzola and more.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Cured Meats</h3>
+            </div>
+            <p>Bresaola, Prosciutto di Parma, Salame Milano, Mortadella — all imported directly from Italy.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Sausages</h3>
+            </div>
+            <p>Traditional pork sausages seasoned with fennel and chilli, grilled to order or sold to take home.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Focaccia &amp; Breads</h3>
+            </div>
+            <p>Freshly baked Italian breads and focaccia, plain or topped with rosemary and sea salt.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-panel" id="tab-desserts">
+        <div class="menu-note">
+          End your meal the Italian way — or stop by just for a dolce and an espresso.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Tiramisù</h3>
+            </div>
+            <p>The classic: coffee-soaked savoiardi, creamy mascarpone, dusted with bitter cocoa. Made in-house daily.</p>
+            <span class="tag">House Speciality</span>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Artigianale Gelato</h3>
+            </div>
+            <p>Freshly made artisan gelato — rotating flavours. Visit our neighbouring gelateria for the full range.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Panna Cotta</h3>
+            </div>
+            <p>Silky set cream with vanilla, served with a fresh berry coulis.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-panel" id="tab-drinks">
+        <div class="menu-note">
+          Italian and Danish beverages to complement every dish.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Wines</h3>
+            </div>
+            <p>Curated selection by the glass or bottle: Chianti Classico, Prosecco, Pinot Grigio, Montepulciano and seasonal picks.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Craft Beers</h3>
+            </div>
+            <p>Bottled Italian lagers and craft ales — Moretti, Peroni and rotating imports.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Danish Beers</h3>
+            </div>
+            <p>A selection of local Danish craft beers on draught and in bottle.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Espresso &amp; Coffee</h3>
+            </div>
+            <p>Freshly brewed Italian espresso, cappuccino and macchiato — the perfect end to any meal.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Sodas &amp; Soft Drinks</h3>
+            </div>
+            <p>San Pellegrino Aranciata, Limonata and a range of imported Italian sodas.</p>
+            <span class="tag">Non-Alcoholic</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Liqueurs &amp; Digestivi</h3>
+            </div>
+            <p>Limoncello, Grappa, Amaro and other Italian digestivi to round off your meal in style.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-disclaimer">
+        Menu and prices may vary. Prices start from 50 kr. For the latest menu, please visit us or call
+        <a href="tel:+4533339960">+45 33 33 99 60</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY (decorative) ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <p class="section-eyebrow center">Taste of Italy</p>
+      <h2 class="center">A Glimpse of La Fiorita</h2>
+    </div>
+    <div class="gallery-strip">
+      <div class="gallery-card gc1">
+        <div class="gc-inner"><span>🍕</span><p>Thin-crust pizza fresh from the oven</p></div>
+      </div>
+      <div class="gallery-card gc2">
+        <div class="gc-inner"><span>🥩</span><p>Italian cured meats &amp; salumeria</p></div>
+      </div>
+      <div class="gallery-card gc3">
+        <div class="gc-inner"><span>🍝</span><p>Handmade pasta al dente</p></div>
+      </div>
+      <div class="gallery-card gc4">
+        <div class="gc-inner"><span>🍷</span><p>Curated Italian wines</p></div>
+      </div>
+      <div class="gallery-card gc5">
+        <div class="gc-inner"><span>🍮</span><p>Tiramisù made in-house daily</p></div>
+      </div>
+      <div class="gallery-card gc6">
+        <div class="gc-inner"><span>🍦</span><p>Artisan gelato next door</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="section hours-section" id="hours">
+    <div class="container">
+      <div class="hours-grid">
+        <div class="hours-text">
+          <p class="section-eyebrow">When to Visit</p>
+          <h2>Opening Hours</h2>
+          <p>
+            We operate on a first-come, first-served basis — no reservations. When you order at the
+            counter, you'll receive a buzzer. Grab a seat inside (limited), or take your food to the
+            beautiful Copenhagen lakes nearby.
+          </p>
+          <p class="hours-tip">
+            <strong>Tip:</strong> On sunny days expect a short queue at lunchtime — it's worth the wait!
+          </p>
+          <a href="tel:+4533339960" class="btn btn-primary">Call Us: +45 33 33 99 60</a>
+        </div>
+        <div class="hours-table-wrap">
+          <table class="hours-table">
+            <tbody>
+              <tr class="closed-row">
+                <td>Monday</td>
+                <td class="closed-label">Closed</td>
+              </tr>
+              <tr>
+                <td>Tuesday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Wednesday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Thursday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Friday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>12:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>13:00 – 21:00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="hours-note">Hours may vary on public holidays.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / MAP ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <p class="section-eyebrow center">Get Here</p>
+      <h2 class="center">Find Us</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-block">
+            <h3>Address</h3>
+            <p>Charlotte Ammundsens Plads 2, Kld.<br />1359 København K<br />Denmark</p>
+            <a
+              href="https://www.google.com/maps/search/Charlotte+Ammundsens+Plads+2,+K%C3%B8benhavn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >Open in Google Maps</a>
+          </div>
+          <div class="info-block">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:+4533339960">+45 33 33 99 60</a>
+            </p>
+            <p class="contact-note">No online reservations — walk-ins only.</p>
+          </div>
+          <div class="info-block">
+            <h3>Getting There</h3>
+            <p>
+              We're conveniently located close to <strong>Nørreport Station</strong> (Metro &amp; S-tog)
+              and a short stroll from <strong>Dronning Louises Bro</strong>. Look for the basement entrance
+              on Charlotte Ammundsens Plads.
+            </p>
+          </div>
+          <div class="info-block">
+            <h3>Follow Us</h3>
+            <a
+              href="https://www.facebook.com/pizzerialafiorita"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >Facebook – Pizzeria La Fiorita</a>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            title="Pizzeria La Fiorita location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2249.0!2d12.5607!3d55.6844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465252e7e85f58ed%3A0x1e9b2d5e2a2f3a1a!2sCharlotte+Ammundsens+Plads+2%2C+1359+K%C3%B8benhavn!5e0!3m2!1sen!2sdk!4v1700000000000!5m2!1sen!2sdk"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-logo">La Fiorita</p>
+          <p class="footer-tagline">Pizzeria &amp; Salumeria<br />Copenhagen since 1991</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#contact">Find Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Charlotte Ammundsens Plads 2, Kld.<br />1359 København K</p>
+          <p><a href="tel:+4533339960">+45 33 33 99 60</a></p>
+          <p>
+            <a href="https://www.facebook.com/pizzerialafiorita" target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pizzeria La Fiorita. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
