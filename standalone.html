@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzeria La Fiorita – Copenhagen</title>
+  <meta name="description" content="Authentic Italian pizza, pasta and salumeria in the heart of Copenhagen since 1991." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+/* =====================================================
+   Pizzeria La Fiorita – Main Stylesheet
+   ===================================================== */
+
+/* ── Reset & Variables ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --red:        #c0392b;
+  --red-dark:   #922b21;
+  --red-light:  #e74c3c;
+  --cream:      #fdf6ec;
+  --cream-dark: #f5e9d5;
+  --brown:      #6b4226;
+  --brown-light:#9b6b45;
+  --green:      #27ae60;
+  --green-dark: #1e8449;
+  --charcoal:   #2c2c2c;
+  --grey:       #6b6b6b;
+  --grey-light: #e8e8e8;
+  --white:      #ffffff;
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Lato', system-ui, sans-serif;
+
+  --transition: 0.3s ease;
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 24px rgba(0,0,0,0.12);
+  --shadow-lg:  0 8px 48px rgba(0,0,0,0.18);
+
+  --radius:     8px;
+  --radius-lg:  16px;
+
+  --section-py: 96px;
+  --container:  1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--charcoal);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+  color: var(--red);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--red-dark); }
+
+/* ── Container ── */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Sections ── */
+.section {
+  padding: var(--section-py) 0;
+}
+
+.section-eyebrow {
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+h2 em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.center { text-align: center; }
+
+.section-intro {
+  font-size: 1.1rem;
+  color: var(--grey);
+  max-width: 640px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-family: var(--ff-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--red);
+}
+.btn-primary:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--red);
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+
+.navbar.scrolled {
+  background: var(--charcoal);
+  padding: 12px 0;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  color: var(--white);
+}
+.nav-logo:hover { color: var(--cream); }
+
+.logo-main {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.logo-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red-light);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+.nav-links a:hover::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(100, 20, 10, 0.85) 0%,
+      rgba(40, 10, 5, 0.92) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect fill='%23c0392b' width='800' height='600'/%3E%3Ccircle cx='400' cy='300' r='280' fill='%23922b21' opacity='0.4'/%3E%3Ccircle cx='400' cy='300' r='180' fill='%23c0392b' opacity='0.3'/%3E%3C/svg%3E")
+    center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 50%, transparent 30%, rgba(0,0,0,0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 24px;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+}
+
+.hero-content h1 em {
+  color: #f4a261;
+  display: block;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255,255,255,0.8);
+  max-width: 480px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+}
+
+.badge-score {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  color: #f4a261;
+  line-height: 1;
+}
+
+.badge-score small {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.badge-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.4;
+}
+
+.badge-label small { color: rgba(255,255,255,0.55); }
+
+.scroll-down {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.scroll-arrow {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid rgba(255,255,255,0.6);
+  border-bottom: 2px solid rgba(255,255,255,0.6);
+  transform: rotate(45deg);
+  animation: bounce 1.8s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.6; }
+  50%       { transform: rotate(45deg) translateY(6px); opacity: 1; }
+}
+
+/* =====================================================
+   ABOUT
+   ===================================================== */
+.about {
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--grey);
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+.about-text strong { color: var(--charcoal); }
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.feature-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Image block */
+.about-image-block {
+  position: relative;
+}
+
+.about-image {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.about-image--main {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+
+.about-image--accent {
+  position: absolute;
+  bottom: -30px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  border: 6px solid var(--cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+}
+
+.ip-warm {
+  background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+}
+
+.ip-dark {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+}
+
+.since-badge {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  background: var(--red);
+  color: var(--white);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+}
+
+.since-badge strong {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 1.6rem;
+}
+
+/* =====================================================
+   MENU SECTION
+   ===================================================== */
+.menu-section {
+  background: var(--white);
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--grey-light);
+  border-radius: 50px;
+  background: var(--white);
+  font-family: var(--ff-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--grey);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.tab-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.tab-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.menu-panel {
+  display: none;
+}
+
+.menu-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu-note {
+  text-align: center;
+  font-style: italic;
+  color: var(--grey);
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.menu-item {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-item.featured {
+  border-left-color: var(--red);
+  background: linear-gradient(135deg, var(--cream) 0%, #fff5f5 100%);
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.menu-item h3 {
+  font-family: var(--ff-display);
+  font-size: 1.15rem;
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-item p {
+  font-size: 0.9rem;
+  color: var(--grey);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #e8f8ef;
+  color: var(--green-dark);
+}
+
+.tag:contains("Fan") {
+  background: #fff0e6;
+  color: #c05600;
+}
+
+.menu-item .tag {
+  background: #e8f8ef;
+  color: var(--green-dark);
+}
+
+.menu-item.featured .tag {
+  background: #fdecea;
+  color: var(--red-dark);
+}
+
+.menu-disclaimer {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+
+/* =====================================================
+   GALLERY
+   ===================================================== */
+.gallery-section {
+  background: var(--charcoal);
+  padding: var(--section-py) 0;
+  overflow: hidden;
+}
+
+.gallery-section h2 { color: var(--white); }
+.gallery-section .section-eyebrow { color: #f4a261; }
+
+.gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  margin-top: 48px;
+}
+
+.gallery-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gc1 { background: linear-gradient(160deg, #c0392b 0%, #922b21 100%); }
+.gc2 { background: linear-gradient(160deg, #6b4226 0%, #4a2e1a 100%); }
+.gc3 { background: linear-gradient(160deg, #e67e22 0%, #ca6f1e 100%); }
+.gc4 { background: linear-gradient(160deg, #6c3483 0%, #4a235a 100%); }
+.gc5 { background: linear-gradient(160deg, #1a5276 0%, #154360 100%); }
+.gc6 { background: linear-gradient(160deg, #1e8449 0%, #145a32 100%); }
+
+.gc-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0,0,0,0.15);
+  transition: background var(--transition);
+}
+
+.gallery-card:hover .gc-inner {
+  background: rgba(0,0,0,0.35);
+}
+
+.gc-inner span {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: block;
+  transform: scale(1);
+  transition: transform var(--transition);
+}
+
+.gallery-card:hover .gc-inner span {
+  transform: scale(1.15);
+}
+
+.gc-inner p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* =====================================================
+   HOURS
+   ===================================================== */
+.hours-section {
+  background: var(--cream);
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hours-text p {
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+
+.hours-tip {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 14px 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+}
+
+.hours-table-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.hours-table td {
+  padding: 14px 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--grey-light);
+}
+
+.hours-table tr:last-child td {
+  border-bottom: none;
+}
+
+.hours-table td:first-child {
+  font-weight: 700;
+  color: var(--charcoal);
+  width: 55%;
+}
+
+.hours-table td:last-child {
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.closed-row td {
+  color: var(--grey) !important;
+  opacity: 0.5;
+}
+
+.closed-label {
+  color: var(--grey) !important;
+  font-style: italic;
+}
+
+.hours-note {
+  font-size: 0.8rem;
+  color: var(--grey);
+  font-style: italic;
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+.contact-section {
+  background: var(--white);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.info-block {
+  margin-bottom: 36px;
+}
+
+.info-block h3 {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+}
+
+.info-block p {
+  color: var(--grey);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.info-block a:not(.btn) {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.info-block .btn {
+  margin-top: 8px;
+}
+
+.info-block .btn-outline {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.info-block .btn-outline:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.contact-note {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1877f2;
+  font-size: 0.9rem;
+}
+
+.social-link:hover { color: #1455b5; }
+
+.map-embed {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.7);
+  padding: 64px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer h4 {
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  margin-bottom: 10px;
+}
+
+.footer a {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.footer a:hover { color: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1024px) {
+  .about-grid,
+  .hours-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-image-block {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-py: 64px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--charcoal);
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 0;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: block;
+    padding: 14px 24px;
+    border-radius: 0;
+  }
+  .nav-links a::after { display: none; }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .navbar { position: fixed; }
+
+  .hero-content h1 { font-size: clamp(3rem, 12vw, 5rem); }
+
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+
+  .about-image--accent {
+    left: -20px;
+    bottom: -20px;
+    width: 140px;
+    height: 140px;
+  }
+
+  .since-badge {
+    top: -16px;
+    right: -16px;
+    width: 80px;
+    height: 80px;
+    font-size: 0.65rem;
+  }
+
+  .since-badge strong { font-size: 1.3rem; }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hours-table-wrap {
+    padding: 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .menu-tabs {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-card { aspect-ratio: 1/1; }
+
+  .hero-badges { flex-direction: column; gap: 12px; }
+
+  .badge { padding: 10px 16px; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-main">La Fiorita</span>
+        <span class="logo-sub">Pizzeria &amp; Salumeria</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#contact">Find Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Established 1991 &bull; Copenhagen</p>
+      <h1>Pizzeria<br /><em>La Fiorita</em></h1>
+      <p class="hero-tagline">Authentic Italian pizza &amp; salumeria in the heart of the city</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">See Our Menu</a>
+        <a href="#contact" class="btn btn-outline">Find Us</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge">
+          <span class="badge-score">4.6<small>/5</small></span>
+          <span class="badge-label">Restaurant Guru<br /><small>2,671 reviews</small></span>
+        </div>
+        <div class="badge">
+          <span class="badge-score">9.1<small>/10</small></span>
+          <span class="badge-label">Foursquare<br /><small>#4 Pizza in CPH</small></span>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-down" aria-label="Scroll down">
+      <span class="scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-eyebrow">Our Story</p>
+          <h2>A little Italy<br />in Copenhagen</h2>
+          <p>
+            Pizzeria La Fiorita opened its doors in <strong>May 1991</strong> on Nansensgade 62 and has been
+            a beloved institution in the Danish capital ever since. Over the years we expanded to
+            include a <em>salumeria</em> — a deli stocked with Italian cheeses, cured meats, olives and
+            delicacies — all under one welcoming roof.
+          </p>
+          <p>
+            We are a small, no-frills place with a big heart. Real Italian atmosphere, a TV running
+            Italian programs, a buzzer for your order, and pizzas that rivals anything you'd find in
+            Napoli. Many of our guests grab their pizza to go and enjoy it by the Copenhagen lakes or
+            in nearby Ørstedsparken.
+          </p>
+          <p>
+            No reservations. No pretension. Just outstanding food at prices Copenhagen rarely offers.
+          </p>
+          <div class="about-features">
+            <div class="feature">
+              <span class="feature-icon">🍕</span>
+              <span>Thin-crust wood-fired pizza</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🥩</span>
+              <span>Artisan salumeria &amp; deli</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🌿</span>
+              <span>Vegetarian &amp; gluten-free options</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🍷</span>
+              <span>Curated Italian wines</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image-block">
+          <div class="about-image about-image--main">
+            <div class="image-placeholder ip-warm">
+              <span>🍕</span>
+            </div>
+          </div>
+          <div class="about-image about-image--accent">
+            <div class="image-placeholder ip-dark">
+              <span>🇮🇹</span>
+            </div>
+          </div>
+          <div class="since-badge">Since<br /><strong>1991</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <p class="section-eyebrow center">What We Serve</p>
+      <h2 class="center">Our Menu</h2>
+      <p class="section-intro center">
+        Classic Italian recipes made with the finest imported ingredients. Everything is prepared fresh,
+        every day. Prices start from just 50 kr — exceptional value in Copenhagen.
+      </p>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="pizza" role="tab">Pizza</button>
+        <button class="tab-btn" data-tab="pasta" role="tab">Pasta</button>
+        <button class="tab-btn" data-tab="antipasti" role="tab">Antipasti</button>
+        <button class="tab-btn" data-tab="salumeria" role="tab">Salumeria</button>
+        <button class="tab-btn" data-tab="desserts" role="tab">Dolci</button>
+        <button class="tab-btn" data-tab="drinks" role="tab">Drinks</button>
+      </div>
+
+      <!-- PIZZA -->
+      <div class="menu-panel active" id="tab-pizza">
+        <div class="menu-note">
+          Thin-crust pizzas baked in a high-heat oven. Gluten-free dough available on request.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Margherita</h3>
+              <span class="price">from 50 kr</span>
+            </div>
+            <p>Tomato sauce, fior di latte mozzarella, fresh basil. The purist's choice — and proof that simplicity wins.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Bresaola</h3>
+            </div>
+            <p>Thinly sliced air-dried cured beef, fresh rocket, shaved Parmigiano Reggiano, drizzle of extra-virgin olive oil.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Quattro Stagioni</h3>
+            </div>
+            <p>Four quadrants of artichoke hearts, black olives, ham, and mushrooms on a rich tomato base.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Quattro Formaggi</h3>
+            </div>
+            <p>A heavenly blend of four Italian cheeses melted to golden perfection. Rich, creamy, irresistible.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Vegetale</h3>
+            </div>
+            <p>Seasonal grilled vegetables, tomato sauce, mozzarella. Fresh, colourful, satisfying.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Campagnola</h3>
+            </div>
+            <p>Rustic country-style pizza with Italian sausage, peppers, onions and tomato.</p>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Calzone</h3>
+            </div>
+            <p>Folded pizza dough stuffed with ricotta, mozzarella, ham and tomato. Guests call it "to die for" — and we tend to agree.</p>
+            <span class="tag">Fan Favourite</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Panzerotto Fritto</h3>
+            </div>
+            <p>Golden fried pizza dough pocket filled with tomato and mozzarella. A Puglia classic.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASTA -->
+      <div class="menu-panel" id="tab-pasta">
+        <div class="menu-note">
+          Pasta cooked al dente — perfectly soft with a gentle bite in the middle.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Spaghetti Carbonara</h3>
+            </div>
+            <p>The Roman classic: spaghetti with egg yolk, Pecorino Romano, guanciale and black pepper. No cream. Ever.</p>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Lasagna</h3>
+            </div>
+            <p>Layers of fresh pasta, slow-cooked Bolognese ragù, creamy béchamel and Parmigiano, baked until golden.</p>
+            <span class="tag">House Speciality</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pasta al Pomodoro</h3>
+            </div>
+            <p>Fresh tomato sauce, garlic, basil and a generous pour of extra-virgin olive oil. Simple perfection.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Pasta of the Day</h3>
+            </div>
+            <p>Ask at the counter for today's chef's pasta — always seasonal, always excellent.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANTIPASTI -->
+      <div class="menu-panel" id="tab-antipasti">
+        <div class="menu-note">
+          Perfect starters or light bites to enjoy while your pizza bakes.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Bruschettone</h3>
+            </div>
+            <p>Generous thick slices of grilled sourdough bread, rubbed with garlic, drizzled with olive oil, topped with fresh tomatoes.</p>
+            <span class="tag">Fan Favourite</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Bruschetta Classica</h3>
+            </div>
+            <p>Toasted bread with ripe tomatoes, fresh basil and Sicilian extra-virgin olive oil.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Mixed Olives</h3>
+            </div>
+            <p>A selection of marinated Italian olives — Taggiasca, Gaeta and Cerignola varieties.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Mixed Antipasto Board</h3>
+            </div>
+            <p>A curated selection of Italian cured meats, cheeses, olives and grilled vegetables to share.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALUMERIA -->
+      <div class="menu-panel" id="tab-salumeria">
+        <div class="menu-note">
+          Imported Italian deli items — available to eat in or take home.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Artisan Cheeses</h3>
+            </div>
+            <p>Selection changes with the season: Parmigiano Reggiano, Pecorino Sardo, Taleggio, Gorgonzola and more.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Cured Meats</h3>
+            </div>
+            <p>Bresaola, Prosciutto di Parma, Salame Milano, Mortadella — all imported directly from Italy.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Sausages</h3>
+            </div>
+            <p>Traditional pork sausages seasoned with fennel and chilli, grilled to order or sold to take home.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Focaccia &amp; Breads</h3>
+            </div>
+            <p>Freshly baked Italian breads and focaccia, plain or topped with rosemary and sea salt.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-panel" id="tab-desserts">
+        <div class="menu-note">
+          End your meal the Italian way — or stop by just for a dolce and an espresso.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Tiramisù</h3>
+            </div>
+            <p>The classic: coffee-soaked savoiardi, creamy mascarpone, dusted with bitter cocoa. Made in-house daily.</p>
+            <span class="tag">House Speciality</span>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-item-header">
+              <h3>Artigianale Gelato</h3>
+            </div>
+            <p>Freshly made artisan gelato — rotating flavours. Visit our neighbouring gelateria for the full range.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Panna Cotta</h3>
+            </div>
+            <p>Silky set cream with vanilla, served with a fresh berry coulis.</p>
+            <span class="tag">Vegetarian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-panel" id="tab-drinks">
+        <div class="menu-note">
+          Italian and Danish beverages to complement every dish.
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Wines</h3>
+            </div>
+            <p>Curated selection by the glass or bottle: Chianti Classico, Prosecco, Pinot Grigio, Montepulciano and seasonal picks.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Craft Beers</h3>
+            </div>
+            <p>Bottled Italian lagers and craft ales — Moretti, Peroni and rotating imports.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Danish Beers</h3>
+            </div>
+            <p>A selection of local Danish craft beers on draught and in bottle.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Espresso &amp; Coffee</h3>
+            </div>
+            <p>Freshly brewed Italian espresso, cappuccino and macchiato — the perfect end to any meal.</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Italian Sodas &amp; Soft Drinks</h3>
+            </div>
+            <p>San Pellegrino Aranciata, Limonata and a range of imported Italian sodas.</p>
+            <span class="tag">Non-Alcoholic</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <h3>Liqueurs &amp; Digestivi</h3>
+            </div>
+            <p>Limoncello, Grappa, Amaro and other Italian digestivi to round off your meal in style.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-disclaimer">
+        Menu and prices may vary. Prices start from 50 kr. For the latest menu, please visit us or call
+        <a href="tel:+4533339960">+45 33 33 99 60</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY (decorative) ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <p class="section-eyebrow center">Taste of Italy</p>
+      <h2 class="center">A Glimpse of La Fiorita</h2>
+    </div>
+    <div class="gallery-strip">
+      <div class="gallery-card gc1">
+        <div class="gc-inner"><span>🍕</span><p>Thin-crust pizza fresh from the oven</p></div>
+      </div>
+      <div class="gallery-card gc2">
+        <div class="gc-inner"><span>🥩</span><p>Italian cured meats &amp; salumeria</p></div>
+      </div>
+      <div class="gallery-card gc3">
+        <div class="gc-inner"><span>🍝</span><p>Handmade pasta al dente</p></div>
+      </div>
+      <div class="gallery-card gc4">
+        <div class="gc-inner"><span>🍷</span><p>Curated Italian wines</p></div>
+      </div>
+      <div class="gallery-card gc5">
+        <div class="gc-inner"><span>🍮</span><p>Tiramisù made in-house daily</p></div>
+      </div>
+      <div class="gallery-card gc6">
+        <div class="gc-inner"><span>🍦</span><p>Artisan gelato next door</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS ===== -->
+  <section class="section hours-section" id="hours">
+    <div class="container">
+      <div class="hours-grid">
+        <div class="hours-text">
+          <p class="section-eyebrow">When to Visit</p>
+          <h2>Opening Hours</h2>
+          <p>
+            We operate on a first-come, first-served basis — no reservations. When you order at the
+            counter, you'll receive a buzzer. Grab a seat inside (limited), or take your food to the
+            beautiful Copenhagen lakes nearby.
+          </p>
+          <p class="hours-tip">
+            <strong>Tip:</strong> On sunny days expect a short queue at lunchtime — it's worth the wait!
+          </p>
+          <a href="tel:+4533339960" class="btn btn-primary">Call Us: +45 33 33 99 60</a>
+        </div>
+        <div class="hours-table-wrap">
+          <table class="hours-table">
+            <tbody>
+              <tr class="closed-row">
+                <td>Monday</td>
+                <td class="closed-label">Closed</td>
+              </tr>
+              <tr>
+                <td>Tuesday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Wednesday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Thursday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Friday</td>
+                <td>11:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>12:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>13:00 – 21:00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="hours-note">Hours may vary on public holidays.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / MAP ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <p class="section-eyebrow center">Get Here</p>
+      <h2 class="center">Find Us</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-block">
+            <h3>Address</h3>
+            <p>Charlotte Ammundsens Plads 2, Kld.<br />1359 København K<br />Denmark</p>
+            <a
+              href="https://www.google.com/maps/search/Charlotte+Ammundsens+Plads+2,+K%C3%B8benhavn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >Open in Google Maps</a>
+          </div>
+          <div class="info-block">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:+4533339960">+45 33 33 99 60</a>
+            </p>
+            <p class="contact-note">No online reservations — walk-ins only.</p>
+          </div>
+          <div class="info-block">
+            <h3>Getting There</h3>
+            <p>
+              We're conveniently located close to <strong>Nørreport Station</strong> (Metro &amp; S-tog)
+              and a short stroll from <strong>Dronning Louises Bro</strong>. Look for the basement entrance
+              on Charlotte Ammundsens Plads.
+            </p>
+          </div>
+          <div class="info-block">
+            <h3>Follow Us</h3>
+            <a
+              href="https://www.facebook.com/pizzerialafiorita"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >Facebook – Pizzeria La Fiorita</a>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            title="Pizzeria La Fiorita location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2249.0!2d12.5607!3d55.6844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465252e7e85f58ed%3A0x1e9b2d5e2a2f3a1a!2sCharlotte+Ammundsens+Plads+2%2C+1359+K%C3%B8benhavn!5e0!3m2!1sen!2sdk!4v1700000000000!5m2!1sen!2sdk"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-logo">La Fiorita</p>
+          <p class="footer-tagline">Pizzeria &amp; Salumeria<br />Copenhagen since 1991</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#contact">Find Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Charlotte Ammundsens Plads 2, Kld.<br />1359 København K</p>
+          <p><a href="tel:+4533339960">+45 33 33 99 60</a></p>
+          <p>
+            <a href="https://www.facebook.com/pizzerialafiorita" target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pizzeria La Fiorita. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+/* =====================================================
+   Pizzeria La Fiorita – Main Script
+   ===================================================== */
+
+// ── Navbar scroll effect ──
+(function () {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  function onScroll() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// ── Mobile nav toggle ──
+(function () {
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  if (!toggle || !links) return;
+
+  toggle.addEventListener('click', function () {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Close menu when a link is clicked
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+// ── Menu tabs ──
+(function () {
+  const buttons = document.querySelectorAll('.tab-btn');
+  const panels  = document.querySelectorAll('.menu-panel');
+
+  if (!buttons.length) return;
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const target = btn.dataset.tab;
+
+      // Update buttons
+      buttons.forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+
+      // Update panels
+      panels.forEach(function (panel) {
+        const isTarget = panel.id === 'tab-' + target;
+        panel.classList.toggle('active', isTarget);
+      });
+    });
+  });
+})();
+
+// ── Scroll-reveal animation ──
+(function () {
+  const elements = document.querySelectorAll(
+    '.menu-item, .info-block, .feature, .hours-table-wrap, .about-text, .gallery-card'
+  );
+
+  if (!('IntersectionObserver' in window)) return;
+
+  elements.forEach(function (el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  });
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  elements.forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+
+// ── Highlight today's opening hours ──
+(function () {
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const today = days[new Date().getDay()];
+
+  const rows = document.querySelectorAll('.hours-table tr');
+  rows.forEach(function (row) {
+    const dayCell = row.querySelector('td:first-child');
+    if (dayCell && dayCell.textContent.trim() === today) {
+      row.style.background = '#fff8e1';
+      row.style.borderRadius = '4px';
+      dayCell.style.color = '#c0392b';
+
+      const badge = document.createElement('span');
+      badge.textContent = 'Today';
+      badge.style.cssText =
+        'margin-left:8px;background:#c0392b;color:#fff;font-size:0.65rem;' +
+        'padding:2px 7px;border-radius:50px;font-weight:700;vertical-align:middle;';
+      dayCell.appendChild(badge);
+    }
+  });
+})();
+  </script>
+</body>
+</html>
